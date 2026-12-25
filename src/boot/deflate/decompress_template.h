@@ -57,7 +57,7 @@ FUNCNAME(struct libdeflate_decompressor * restrict d,
 	 const void * restrict in, size_t in_nbytes,
 	 void * restrict out, void* asyncCtx)
 {
-	const u8* dmaLimit = in;
+	const u8* dmaLimit = (const u8*) in - 1; // first read must wait for the first DMA
 	u8 *out_next = out;
 	// HackerSM64 patch: always fastloop out
 
